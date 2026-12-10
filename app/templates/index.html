@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DeutschPath Mini | German Learning Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h1>DeutschPath Mini</h1>
+                <p>German Learning Workspace</p>
+            </div>
+
+            <!-- PAGE NAVIGATION -->
+            <nav class="sidebar-navigation" aria-label="Main navigation">
+
+                <a
+                    href="#dashboard"
+                    class="nav-link active"
+                    aria-current="page"
+                >
+                    Dashboard
+                </a>
+
+                <a href="#vocabulary" class="nav-link">
+                    Vocabulary
+                </a>
+
+                <a href="#quiz" class="nav-link">
+                    Practice Quiz
+                </a>
+
+                <a href="#progress" class="nav-link">
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Learn German, one word at a time.</p>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- COMMON HEADER -->
+            <header class="top-header">
+                <div>
+                    <h2>Learning Dashboard</h2>
+                    <p>Your personal German vocabulary journey</p>
+                </div>
+            </header>
+
+            <!-- =====================================
+                 PAGE 1: DASHBOARD
+            ====================================== -->
+            <section
+                id="dashboard"
+                class="page-section"
+            >
+
+                <div class="section-heading">
+                    <h2>Learning Overview</h2>
+                    <p>
+                        Track your vocabulary and quiz performance.
+                    </p>
+                </div>
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <h3>Total Words</h3>
+                        <p id="total-words">0</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Quiz Attempts</h3>
+                        <p id="total-attempts">0</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Accuracy</h3>
+                        <p id="accuracy-percentage">0%</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Words Practised</h3>
+                        <p id="words-practised">0</p>
+                    </article>
+
+                </div>
+
+                <!-- DASHBOARD LANGUAGE FLAGS -->
+                <div
+                    class="dashboard-language-flags"
+                    aria-label="Language flags"
+                >
+
+                    <div class="language-flag">
+
+                        <img
+                            src="/static/images/flag-de.svg"
+                            alt="German flag"
+                            class="flag-icon"
+                            width="76"
+                            height="48"
+                        >
+
+                        <span>German</span>
+
+                    </div>
+
+                    <div class="language-flag">
+
+                        <img
+                            src="/static/images/flag-gb.svg"
+                            alt="British flag"
+                            class="flag-icon"
+                            width="76"
+                            height="48"
+                        >
+
+                        <span>British English</span>
+
+                    </div>
+
+                    <div class="language-flag">
+
+                        <img
+                            src="/static/images/flag-us.svg"
+                            alt="American flag"
+                            class="flag-icon"
+                            width="76"
+                            height="48"
+                        >
+
+                        <span>American English</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 PAGE 2: VOCABULARY
+            ====================================== -->
+            <section
+                id="vocabulary"
+                class="page-section"
+                hidden
+            >
+
+                <div class="section-heading">
+                    <h2>Vocabulary Collection</h2>
+                    <p>
+                        Add and review your German vocabulary.
+                    </p>
+                </div>
+
+                <!-- ADD NEW WORD -->
+                <div class="content-card">
+
+                    <h3>Add New Word</h3>
+
+                    <form id="vocabulary-form">
+
+                        <div class="form-group">
+
+                            <label for="german-word">
+                                German Word
+                            </label>
+
+                            <input
+                                type="text"
+                                id="german-word"
+                                name="german_word"
+                                placeholder="Example: das Haus"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="english-meaning">
+                                English Meaning
+                            </label>
+
+                            <input
+                                type="text"
+                                id="english-meaning"
+                                name="english_meaning"
+                                placeholder="Example: House"
+                                maxlength="250"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="add-word-button"
+                        >
+                            Add Vocabulary
+                        </button>
+
+                        <p
+                            id="vocabulary-message"
+                            class="feedback-message"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                </div>
+
+                <!-- SAVED VOCABULARY -->
+                <div class="content-card">
+
+                    <h3>Saved Vocabulary</h3>
+
+                    <div class="table-container">
+
+                        <table id="vocabulary-table">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">German Word</th>
+                                    <th scope="col">English Meaning</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="vocabulary-table-body">
+
+                                <tr>
+                                    <td colspan="3">
+                                        Vocabulary will appear here.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 PAGE 3: PRACTICE QUIZ
+            ====================================== -->
+            <section
+                id="quiz"
+                class="page-section"
+                hidden
+            >
+
+                <div class="section-heading">
+                    <h2>Practice Quiz</h2>
+                    <p>
+                        Test your German vocabulary knowledge.
+                    </p>
+                </div>
+
+                <div class="content-card quiz-card">
+
+                    <button
+                        type="button"
+                        id="new-question-button"
+                    >
+                        Generate Question
+                    </button>
+
+                    <!-- QUIZ QUESTION -->
+                    <div
+                        id="quiz-question-container"
+                        hidden
+                    >
+
+                        <h3>
+                            What does this German word mean?
+                        </h3>
+
+                        <p id="quiz-german-word"></p>
+
+                        <form id="quiz-answer-form">
+
+                            <fieldset>
+
+                                <legend>
+                                    Choose the correct English meaning
+                                </legend>
+
+                                <div id="quiz-options">
+                                    <!-- Options added by JavaScript -->
+                                </div>
+
+                            </fieldset>
+
+                            <button
+                                type="submit"
+                                id="submit-answer-button"
+                            >
+                                Submit Answer
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <p
+                        id="quiz-feedback"
+                        class="feedback-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 PAGE 4: PROGRESS
+            ====================================== -->
+            <section
+                id="progress"
+                class="page-section"
+                hidden
+            >
+
+                <div class="section-heading">
+                    <h2>Learning Progress</h2>
+                    <p>
+                        Review your practice performance.
+                    </p>
+                </div>
+
+                <!-- ANSWER STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <h3>Correct Answers</h3>
+                        <p id="correct-answers">0</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <h3>Incorrect Answers</h3>
+                        <p id="incorrect-answers">0</p>
+                    </article>
+
+                </div>
+
+                <!-- ACCURACY -->
+                <div class="content-card">
+
+                    <h3>Overall Accuracy</h3>
+
+                    <div
+                        class="progress-bar"
+                        role="progressbar"
+                        aria-label="Quiz accuracy"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                        id="accuracy-progress"
+                    >
+
+                        <div
+                            class="progress-bar-fill"
+                            id="accuracy-progress-fill"
+                        ></div>
+
+                    </div>
+
+                    <p id="progress-summary">
+                        Your learning progress will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMMON FOOTER -->
+            <footer class="main-footer">
+
+                <p>
+                    DeutschPath Mini — Personal German Vocabulary Learning
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
